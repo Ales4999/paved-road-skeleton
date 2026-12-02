@@ -1,0 +1,7 @@
+{
+  "name": "paved-road-skeleton",
+  "main": "src/main.py",
+  "compatibility_date": "2026-12-02",
+  "compatibility_flags": ["python_workers"]
+  // No bindings (KV, D1, ...) without an ADR (dev-system ADR 0001).
+}
