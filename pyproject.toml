@@ -1,0 +1,22 @@
+[project]
+name = "paved-road-skeleton"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi",
+]
+
+[dependency-groups]
+dev = [
+    "workers-py",          # pywrangler: dev + deploy to Cloudflare Python Workers
+    "workers-runtime-sdk",
+    "pytest",
+    "httpx",               # FastAPI TestClient
+    "ruff",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100

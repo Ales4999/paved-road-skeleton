@@ -1,0 +1,16 @@
+# AGENTS.md: rules for every agent in this repo (Claude Code, Codex, Devin)
+Purpose: walking skeleton for the dev-system Python road (FastAPI on Cloudflare Python Workers; ADR 0001 spike). Data class: public.
+Gate (run before every commit): `uv run ruff check . && uv run pytest -q` (+ hooks/pre-commit = gitleaks on staged files).
+
+## Loop (dev-system runbook: roles, D-36, D-39, D-44)
+1. Work starts from a spec: `specs/changes/<id>-<slug>.md` (Why, What, Out of scope, Acceptance criteria, Status). Identifiers use letters, digits and `-` only.
+2. Roles: planner (docs, specs) · implementer · reviewer (read-only) · verifier. Any agent can fill any role. Work on a branch in a worktree. Give concurrent editors separate worktrees and assign one integration lead per task.
+3. Test first: a failing test, then the code. No new dependencies without the human's OK.
+4. Small diff, one spec per branch; commit message references the spec id.
+5. The lead verifies against the spec. If independent review is selected or required by the repo, assign a separate read-only reviewer. Either tool can review.
+6. At most 3 review rounds, then the human triages what's left (fix, accept as known, new spec). Spec gaps go back to the human; don't patch around the spec in code.
+7. When handing off, the lead records the worktree, branch, pending edits, last check and next action in `HANDOFF.md`. The incoming tool resumes from that record.
+8. Agents may push their branch and open a PR with test evidence; reviewers post findings as a PR review. Only the human merges into `main`: never run `gh pr merge`, never push to `main`/`master` (hooks/pre-push blocks it), never bypass hooks with `--no-verify`.
+
+## Don't
+No secrets, tokens or personal data in code, tests, prompts or commits. Don't edit AGENTS.md or specs you weren't asked to change.
