@@ -2,6 +2,7 @@ name: ci
 on:
   push:
   pull_request:
+    types: [opened, synchronize, reopened, edited]  # edited: re-check a renamed PR title
 permissions:
   contents: read
 jobs:
@@ -13,7 +14,10 @@ jobs:
           fetch-depth: 0
       - name: commit messages (Conventional Commits, hooks/commit-msg)
         if: github.event_name == 'pull_request'
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
         run: |
+          printf "%s\n" "$PR_TITLE" > /tmp/title; bash hooks/commit-msg /tmp/title || { echo "in PR title"; exit 1; }
           for c in $(git rev-list --no-merges "${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}"); do
             git log -1 --format=%B "$c" > /tmp/msg; bash hooks/commit-msg /tmp/msg || { echo "in commit $c"; exit 1; }
           done
